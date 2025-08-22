@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Bài tập Hình chữ nhật</title>
+</head>
+<body>
+<h2>Mô tả hình chữ nhật bằng lớp Rectangle</h2>
+<canvas id="myCanvas" width="500" height="300" style="border:1px solid black"></canvas>
+<p id="info"></p>
+
+<script>
+    class Rectangle {
+        constructor(length, width) {
+            this.length = length;
+            this.width = width;
+        }
+
+        getArea() {
+            return this.length * this.width;
+        }
+
+        getPerimeter() {
+            return 2 * (this.length + this.width);
+        }
+
+        draw() {
+            let canvas = document.getElementById("myCanvas");
+            let ctx = canvas.getContext("2d");
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "lightblue";
+            ctx.fillRect(50, 50, this.length, this.width);
+            ctx.strokeStyle = "black";
+            ctx.strokeRect(50, 50, this.length, this.width);
+        }
+    }
+
+
+    let rect = new Rectangle(150, 100);
+
+    rect.draw();
+    document.getElementById("info").innerHTML =
+        `Chiều dài: ${rect.length}, Chiều rộng: ${rect.width}<br>
+         Diện tích: ${rect.getArea()}<br>
+         Chu vi: ${rect.getPerimeter()}`;
+</script>
+</body>
+</html>
